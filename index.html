@@ -542,6 +542,64 @@ nav a:hover {
         ? "Read the final note"
         : "Close the note";
     });
+  
+// Hidden Stars Game
+
+const starTiles = document.querySelectorAll(".star-tile");
+
+const winningStars = new Set();
+
+while (winningStars.size < 3) {
+  winningStars.add(
+    Math.floor(Math.random() * starTiles.length)
+  );
+}
+
+starTiles.forEach((tile, index) => {
+  tile.dataset.hasStar = winningStars.has(index);
+  tile.dataset.opened = "false";
+  tile.textContent = "✧";
+});
+
+window.findTreasure = function(tile) {
+
+  if (tile.dataset.opened === "true") return;
+
+  tile.dataset.opened = "true";
+  tile.disabled = true;
+
+  const score = document.getElementById("starScore");
+  const message = document.getElementById("starMessage");
+
+  if (tile.dataset.hasStar === "true") {
+
+    tile.textContent = "⭐";
+    tile.style.background = "#e8c3b8";
+    tile.style.color = "#29202a";
+
+    const found = Number(score.dataset.found) + 1;
+
+    score.dataset.found = found;
+    score.textContent = "Stars found: " + found + " / 3";
+
+    message.textContent =
+      "You found a golden star! ✨ " +
+      ["Keep exploring!", "Another little surprise found!", "You found all three stars! 🎉"][found - 1];
+
+  } else {
+
+    tile.textContent = "☾";
+    message.textContent =
+      "Not this one! Keep exploring. There are more stars hiding. 🌙";
+
+  }
+
+  if (Number(score.dataset.found) === 3) {
+    message.textContent =
+      "Congratulations! You found all three hidden stars! ⭐✨";
+  }
+};
+
   </script>
 
 </body>
