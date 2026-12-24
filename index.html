@@ -300,6 +300,7 @@ nav a:hover {
   <a href="#memories">Memories</a>
   <a href="#timeline">Timeline</a>
   <a href="#gallery">Photo Gallery</a>
+  <a href="#quiz">Little Quiz</a>
   <a href="#explore">Explore</a>
   <a href="#stars">Hidden Stars</a>
   <a href="#mood">Mood</a>
@@ -594,6 +595,127 @@ nav a:hover {
   </button>
 
 </div>
+
+<section id="quiz" class="section">
+
+  <p class="eyebrow">A LITTLE SOMETHING FUN</p>
+
+  <h2>Let's Get to Know Your Vibe ✨</h2>
+
+  <p class="muted">
+    Five little questions. Just choose what feels right.
+  </p>
+
+  <form id="vibeQuiz">
+
+    <div style="max-width:650px; margin:auto; display:grid; gap:16px;">
+
+      <div class="card">
+        <h3>01. Your perfect evening?</h3>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q1" value="calm" required>
+          A peaceful evening with music.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q1" value="creative">
+          Exploring something creative.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q1" value="curious">
+          Going somewhere new.
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>02. Pick a favourite atmosphere.</h3>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q2" value="calm" required>
+          Rainy weather and a cosy room.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q2" value="creative">
+          Colours, art and beautiful things.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q2" value="curious">
+          A spontaneous little adventure.
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>03. Choose a magical power.</h3>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q3" value="calm" required>
+          Pause time and enjoy a moment.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q3" value="creative">
+          Turn imagination into reality.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q3" value="curious">
+          Explore the entire universe.
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>04. Pick a weekend plan.</h3>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q4" value="calm" required>
+          Rest and recharge.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q4" value="creative">
+          Try a new hobby.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q4" value="curious">
+          Visit a new place.
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>05. Choose one word.</h3>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q5" value="calm" required>
+          Peace.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q5" value="creative" required>
+          Imagination.
+        </label>
+
+        <label style="display:block; text-align:left; margin:12px;">
+          <input type="radio" name="q5" value="curious" required>
+          Adventure.
+        </label>
+      </div>
+
+      <button type="submit">
+        Reveal My Result ✨
+      </button>
+
+      <div id="quizResult" class="message hidden"></div>
+
+    </div>
+
+  </form>
+
+</section>
 
 <section id="explore" class="section">
 
@@ -986,6 +1108,102 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") {
     showGalleryPhoto(activePhotoIndex - 1);
   }
+});
+
+// LITTLE QUIZ SCORING SYSTEM
+
+const vibeQuiz = document.getElementById("vibeQuiz");
+
+vibeQuiz.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const answers = new FormData(vibeQuiz);
+
+  const scores = {
+    calm: 0,
+    creative: 0,
+    curious: 0
+  };
+
+  // Calculate answers
+  for (let i = 1; i <= 5; i++) {
+    const answer = answers.get("q" + i);
+
+    if (answer && scores[answer] !== undefined) {
+      scores[answer]++;
+    }
+  }
+
+  // Find the highest score
+  const highest = Math.max(
+    scores.calm,
+    scores.creative,
+    scores.curious
+  );
+
+  const winners = Object.keys(scores).filter(
+    key => scores[key] === highest
+  );
+
+  const resultBox = document.getElementById("quizResult");
+
+  let title = "";
+  let description = "";
+
+  if (winners.length > 1) {
+
+    title = "A Beautiful Mix! ✨";
+    description =
+      "Your choices show a mix of different vibes. " +
+      "A little peaceful, a little creative and a little adventurous. " +
+      "That's a lovely combination!";
+
+  } else if (winners[0] === "calm") {
+
+    title = "The Calm Soul 🌙";
+    description =
+      "You seem to enjoy peaceful moments, " +
+      "quiet surroundings and taking life at your own pace. " +
+      "Never underestimate the beauty of a calm day.";
+
+  } else if (winners[0] === "creative") {
+
+    title = "The Creative Dreamer 🎨";
+    description =
+      "Imagination and creativity seem to be your favourite things. " +
+      "Keep exploring ideas and finding beauty in little details.";
+
+  } else {
+
+    title = "The Curious Explorer 🌍";
+    description =
+      "New experiences and discoveries seem to excite you. " +
+      "Keep your curiosity alive and keep discovering the world.";
+
+  }
+
+  resultBox.innerHTML =
+    "<h2>" + title + "</h2>" +
+    "<p>" + description + "</p>" +
+    "<p style='margin-top:15px; color:#e8c3b8;'>" +
+    "Thanks for playing, Khushi! 💗</p>";
+
+  resultBox.classList.remove("hidden");
+
+  resultBox.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  resultBox.animate(
+    [
+      { opacity: 0, transform: "translateY(20px)" },
+      { opacity: 1, transform: "translateY(0)" }
+    ],
+    { duration: 600, easing: "ease-out" }
+  );
+
 });
 
   </script>
