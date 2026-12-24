@@ -211,6 +211,7 @@ nav a:hover {
   <a href="#surprise">Surprise</a>
   <a href="#memories">Memories</a>
   <a href="#explore">Explore</a>
+  <a href="#stars">Hidden Stars</a>
   <a href="#mood">Mood</a>
   <a href="#final">Final Note</a>
 </nav>
@@ -401,6 +402,49 @@ nav a:hover {
     </div>
 
   </div>
+
+</section>
+
+<section id="stars" class="section">
+
+  <p class="eyebrow">A LITTLE TREASURE HUNT</p>
+
+  <h2>Find the Hidden Stars ⭐</h2>
+
+  <p class="muted">
+    Three golden stars are hiding among these nine little boxes.
+    Can you find all three?
+  </p>
+
+  <p id="starScore" data-found="0"
+     style="color:#e8c3b8; font-size:18px;">
+    Stars found: 0 / 3
+  </p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    max-width:520px;
+    margin:28px auto;">
+
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, true)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, true)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, true)">✧</button>
+    <button class="star-tile" onclick="findTreasure(this, false)">✧</button>
+
+  </div>
+
+  <p id="starMessage" class="message">
+    Choose a little box to begin your adventure.
+  </p>
 
 </section>
 
