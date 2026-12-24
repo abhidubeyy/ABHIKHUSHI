@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Surprise for Khushi</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      color: #f7eee8;
+      background:
+        radial-gradient(circle at 15% 15%, #373052 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #382b42 0%, transparent 35%),
+        #141522;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(900px, 90%);
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 75px 15px 45px;
+    }
+
+    .eyebrow {
+      color: #d8b8a9;
+      letter-spacing: 4px;
+      font: 12px Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(38px, 8vw, 68px);
+      font-weight: normal;
+      line-height: 1.15;
+      margin: 20px 0;
+    }
+
+    h1 span {
+      color: #e7b9aa;
+      font-style: italic;
+    }
+
+    .intro {
+      color: #c7bdc5;
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .section {
+      text-align: center;
+      padding: 48px 0;
+    }
+
+    h2 {
+      font-size: 30px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: #bcb3bf;
+      margin-bottom: 25px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid #b98d93;
+      border-radius: 30px;
+      padding: 12px 22px;
+      background: #e8c3b8;
+      color: #29202a;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: #f4d8cd;
+    }
+
+    .envelope {
+      font-size: 75px;
+      margin: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 620px;
+      margin: 24px auto 0;
+      color: #e9dfe4;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      padding: 22px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      color: #f5e8e5;
+    }
+
+    .card button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    .moods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .moods button {
+      background: transparent;
+      color: #f4e8eb;
+      border-color: #806b85;
+    }
+
+    #moodMessage {
+      min-height: 50px;
+      margin: 22px auto;
+      color: #e7b9aa;
+      max-width: 500px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 15px;
+      color: #a99eac;
+      font: 13px Arial, sans-serif;
+    }
+
+    @media (max-width: 650px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-top: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="container">
+    <p class="eyebrow">A little surprise</p>
+
+    <h1>
+      Hey, <span>Khushi.</span>
+    </h1>
+
+    <p class="intro">
+      No special occasion needed.
+      Just a small corner of the internet
+      made to bring a little smile.
+    </p>
+  </header>
+
+  <main class="container">
+
+    <section class="section">
+      <h2>Something is waiting for you</h2>
+
+      <p class="muted">
+        A little surprise, just for you.
+      </p>
+
+      <div class="envelope">✉️</div>
+
+      <button id="openGift">
+        Open your surprise
+      </button>
+
+      <div class="message hidden" id="giftMessage">
+        <h2>A little reminder ✨</h2>
+
+        <p>
+          You deserve kindness, happiness,
+          peaceful days and plenty of reasons
+          to smile.
+        </p>
+
+        <p>
+          Hope something good finds its way
+          to you today.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A little memory corner</h2>
+
+      <p class="muted">
+        Three little cards. Tap to reveal them.
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>01 · A thought</h3>
+          <p>A little thing worth remembering.</p>
+          <button data-card="Some moments may be small, but they can still be meaningful.">
+            Reveal
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>02 · A wish</h3>
+          <p>Something good for your journey.</p>
+          <button data-card="May you always find reasons to enjoy the little things.">
+            Reveal
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>03 · A reminder</h3>
+          <p>Something you should know.</p>
+          <button data-card="Your happiness matters. Keep choosing what is good for you.">
+            Reveal
+          </button>
+        </div>
+
+      </div>
+
+      <div class="message hidden" id="cardMessage"></div>
+    </section>
+
+    <section class="section">
+      <h2>Pick your current mood</h2>
+
+      <p class="muted">
+        Let's see what message you get.
+      </p>
+
+      <div class="moods">
+        <button data-mood="A little reminder: take things one day at a time.">
+          😊 Happy
+        </button>
+
+        <button data-mood="You don't have to figure everything out today.">
+          🌧️ Tired
+        </button>
+
+        <button data-mood="A fresh start can begin with one small step.">
+          🌱 Hopeful
+        </button>
+
+        <button data-mood="It's okay to slow down and enjoy a quiet moment.">
+          ☁️ Calm
+        </button>
+      </div>
+
+      <p id="moodMessage"></p>
+    </section>
+
+    <section class="section">
+      <h2>One last thing</h2>
+
+      <button id="openNote">
+        Read the final note
+      </button>
+
+      <div class="message hidden" id="finalNote">
+        <p>
+          This was simply a small gift,
+          made with a little thought and care.
+        </p>
+
+        <p>
+          No expectations and no need to reply.
+          Just wishing you happiness,
+          good things and beautiful days ahead.
+        </p>
+
+        <p>Take care, Khushi. ✨</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Made with care · A little surprise for Khushi
+  </footer>
+
+  <script>
+    const openGift = document.getElementById("openGift");
+    const giftMessage = document.getElementById("giftMessage");
+
+    openGift.addEventListener("click", () => {
+      giftMessage.classList.toggle("hidden");
+      openGift.textContent =
+        giftMessage.classList.contains("hidden")
+        ? "Open your surprise"
+        : "Close surprise";
+    });
+
+    document.querySelectorAll("[data-card]").forEach(button => {
+      button.addEventListener("click", () => {
+        const box = document.getElementById("cardMessage");
+        box.textContent = button.dataset.card;
+        box.classList.remove("hidden");
+      });
+    });
+
+    document.querySelectorAll("[data-mood]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("moodMessage").textContent =
+          button.dataset.mood;
+      });
+    });
+
+    const openNote = document.getElementById("openNote");
+    const finalNote = document.getElementById("finalNote");
+
+    openNote.addEventListener("click", () => {
+      finalNote.classList.toggle("hidden");
+      openNote.textContent =
+        finalNote.classList.contains("hidden")
+        ? "Read the final note"
+        : "Close the note";
+    });
+  </script>
+
+</body>
+</html>
